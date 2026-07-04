@@ -1,0 +1,23 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    New Page
+{% endblock %}
+
+{% block body %}
+    <h1>Create New Page</h1>
+
+    <!-- shown only if the view caught a duplicate title -->
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="{% url 'new_page' %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Page Title" required>
+        <br><br>
+        <textarea name="content" rows="10" cols="60" placeholder="Write your entry in Markdown"></textarea>
+        <br><br>
+        <input type="submit" value="Save">
+    </form>
+{% endblock %}

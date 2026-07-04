@@ -1,0 +1,31 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>{% block title %}Wiki{% endblock %}</title>
+        <link href="{% static 'encyclopedia/styles.css' %}" rel="stylesheet">
+    </head>
+    <body>
+        <!-- wrapper puts the sidebar and main content side by side -->
+        <div class="layout">
+            <div class="sidebar">
+                <h2>Wiki</h2>
+
+                <form action="{% url 'search' %}" method="get">
+                    <input autofocus class="search" name="q" type="text" placeholder="Search Encyclopedia">
+                </form>
+
+                <ul class="sidebar-list">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'new_page' %}">Create New Page</a></li>
+                    <li><a href="{% url 'random_page' %}">Random Page</a></li>
+                </ul>
+            </div>
+            <div class="main">
+                {% block body %}
+                {% endblock %}
+            </div>
+        </div>
+    </body>
+</html>

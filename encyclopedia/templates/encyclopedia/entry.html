@@ -1,0 +1,14 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block body %}
+
+    <!-- the "safe" filter tells Django this HTML was already converted
+    from markdown on purpose, so it should render it instead of escaping it -->
+    <div>{{ content|safe }}</div>
+
+    <a href="{% url 'edit' title %}">Edit this page</a>
+{% endblock %}
